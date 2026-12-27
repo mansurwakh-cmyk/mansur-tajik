@@ -1,7 +1,7 @@
 node_modules/
 www/
-android/
-ios/
+/android/
+/ios/
 Sarmoya_Tajikistan.html
 top.json
 ratings.json
