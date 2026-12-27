@@ -2,7 +2,7 @@ name: iOS build
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/ios.yml', 'ui.html', 'engine.js', 'i18n.js', 'art.js']
+    paths: ['.github/workflows/ios.yml', 'ui.html', 'engine.js', 'i18n.js', 'art.js', 'icons/**']
 jobs:
   ios:
     runs-on: macos-15
@@ -13,6 +13,10 @@ jobs:
       - run: npm run build
       - run: npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7
       - run: npx cap add ios && npx cap sync ios
+      - name: App icon
+        run: |
+          test -f "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          cp "icons/ios/AppIcon-512@2x.png" ios/App/App/Assets.xcassets/AppIcon.appiconset/
       - name: Build without signing
         run: |
           cd ios/App
